@@ -89,7 +89,7 @@ function mapHandPointToViewport(point) {
     const renderedHeight = cameraVideo.videoHeight * scale;
 
     return {
-        x: (viewportWidth - renderedWidth) / 2 + point.x * renderedWidth,
+        x: (viewportWidth - renderedWidth) / 2 + (1 - point.x) * renderedWidth,
         y: (viewportHeight - renderedHeight) / 2 + point.y * renderedHeight
     };
 }
