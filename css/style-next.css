@@ -21,7 +21,8 @@ body.final-stage .final-camera {
     width: 100vw;
     height: 100vh;
     object-fit: cover;
-    transform: scaleX(-1);
+    transform: rotateY(180deg);
+    backface-visibility: hidden;
     background: #000;
     pointer-events: none;
 }
@@ -164,7 +165,7 @@ body.final-stage .final-replay-hint[hidden] {
     align-items: center;
     justify-content: center;
     color: #fff;
-    font-size: clamp(1.25rem, calc(2.4vw - 0.25rem), 1.75rem);
+    font-size: clamp(1rem, calc(2.4vw - 0.25em), 1.5rem);
     font-weight: 900;
     white-space: nowrap;
     visibility: hidden;
