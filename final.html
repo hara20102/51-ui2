@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>組成</title>
+    <link rel="stylesheet" href="./css/style-next.css">
+</head>
+<body class="final-stage">
+    <video
+        id="final-hand-camera"
+        class="final-camera"
+        autoplay
+        muted
+        playsinline
+        aria-hidden="true"
+    ></video>
+    <canvas id="final-white-cover" class="final-cover" aria-hidden="true"></canvas>
+    <canvas id="final-hand-indicator" class="final-indicator" aria-hidden="true"></canvas>
+    <main class="next-stage">
+        <section
+            class="adjective-field"
+            role="list"
+            aria-label="隨機人物形容詞跑馬燈"
+        ></section>
+    </main>
+    <p id="final-message" class="final-message" hidden>
+        你是由文字組成，但你也是你自己。<br>
+        你的組成由自己決定。
+    </p>
+    <div id="final-blackout" class="final-blackout" aria-hidden="true" hidden></div>
+    <p id="final-replay-hint" class="final-replay-hint" hidden>
+        --- 比出OK手勢不動重新遊玩 ---
+    </p>
+    <script type="module" src="./js/adjective-field.js"></script>
+    <script type="module" src="./js/final-interaction.js"></script>
+</body>
+</html>

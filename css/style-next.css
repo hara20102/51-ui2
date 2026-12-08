@@ -1,0 +1,263 @@
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: #353535;
+    color: #ffffff;
+    font-family: "Noto Serif TC", "Songti TC", "Songti SC", SimSun, serif;
+}
+
+body.final-stage {
+    background: #fff;
+    color: #000;
+}
+
+body.final-stage .final-camera {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    background: #000;
+    pointer-events: none;
+}
+
+body.final-stage .final-cover {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+}
+
+body.final-stage .final-indicator {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+}
+
+.next-stage {
+    box-sizing: border-box;
+    height: 100%;
+    min-height: 100%;
+}
+
+body.final-stage .next-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+}
+
+body.final-stage .final-message {
+    position: fixed;
+    inset: 0;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 2rem;
+    color: #fff;
+    font-size: clamp(1.5rem, 3vw, 3rem);
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+    pointer-events: none;
+}
+
+body.final-stage .final-message[hidden] {
+    display: none;
+}
+
+body.final-stage .final-blackout {
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    background: #353535;
+    opacity: 0;
+    transition: opacity 2s ease-in-out;
+    pointer-events: none;
+}
+
+body.final-stage .final-blackout[hidden] {
+    display: none;
+}
+
+body.final-stage .final-blackout.is-visible {
+    opacity: 1;
+}
+
+body.final-stage .final-replay-hint {
+    position: fixed;
+    left: 50%;
+    bottom: 6%;
+    z-index: 5;
+    width: calc(100% - 32px);
+    margin: 0;
+    color: #fff;
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-align: center;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+    transform: translateX(-50%);
+    animation: blink 2s ease-in-out infinite;
+    pointer-events: none;
+}
+
+body.final-stage .final-replay-hint[hidden] {
+    display: none;
+}
+
+.adjective-field {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+    transition: transform 520ms ease-in, opacity 520ms ease-in;
+}
+
+.marquee-row {
+    display: flex;
+    flex: 1 1 0;
+    min-height: 0;
+    align-items: center;
+    overflow: hidden;
+    color: var(--line-color, #fff);
+    font-size: var(--line-size);
+    font-weight: var(--line-weight, 700);
+    line-height: 1.05;
+    white-space: nowrap;
+}
+
+.marquee-track {
+    display: flex;
+    flex: 0 0 auto;
+    width: max-content;
+    align-items: center;
+    animation: marquee-left var(--line-duration, 24s) linear infinite;
+    will-change: transform;
+}
+
+.marquee-row--reverse .marquee-track {
+    animation-name: marquee-right;
+}
+
+.gesture-hint {
+    display: flex;
+    flex: 0 0 auto;
+    height: clamp(2rem, 4vh, 3rem);
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: clamp(1.25rem, calc(2.4vw - 0.25rem), 1.75rem);
+    font-weight: 900;
+    white-space: nowrap;
+    visibility: hidden;
+}
+
+.gesture-hint.is-visible {
+    visibility: visible;
+    animation: blink 2s ease-in-out infinite;
+}
+
+.marquee-row:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+.marquee-segment {
+    display: flex;
+    flex: 0 0 auto;
+    min-width: 100vw;
+    align-items: center;
+    gap: 2rem;
+    box-sizing: border-box;
+    padding: 0 2rem;
+}
+
+.marquee-item {
+    flex: 0 0 auto;
+}
+
+.next-stage.is-exiting .adjective-field {
+    opacity: 0;
+    transform: translateY(120vh);
+}
+
+#next-hand-camera {
+    position: fixed;
+    top: 0;
+    left: -2px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+@keyframes marquee-left {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes marquee-right {
+    from {
+        transform: translateX(-50%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes blink {
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .adjective-field {
+        transition: none;
+    }
+
+    .marquee-track {
+        animation: none;
+    }
+
+    .gesture-hint.is-visible {
+        animation: none;
+        opacity: 1;
+    }
+
+    body.final-stage .final-replay-hint {
+        animation: none;
+        opacity: 1;
+    }
+
+    body.final-stage .final-blackout {
+        transition: none;
+    }
+}
