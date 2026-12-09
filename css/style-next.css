@@ -21,8 +21,7 @@ body.final-stage .final-camera {
     width: 100vw;
     height: 100vh;
     object-fit: cover;
-    transform: rotateY(180deg);
-    backface-visibility: hidden;
+    transform: scaleX(-1);
     background: #000;
     pointer-events: none;
 }

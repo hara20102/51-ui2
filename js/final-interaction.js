@@ -50,11 +50,24 @@ let brushRadius = 0;
 let revealed = false;
 let replayGestureActive = false;
 let stopped = false;
+let pointerDrawing = false;
+
+function updateBrushRadius() {
+    const rootFontSize = parseFloat(
+        getComputedStyle(document.documentElement).fontSize
+    ) || 16;
+    brushRadius = Math.max(
+        28,
+        Math.min(viewportWidth, viewportHeight) * 0.055,
+        rootFontSize * 1.75
+    );
+}
 
 function resizeCover() {
     const pixelRatio = window.devicePixelRatio || 1;
     viewportWidth = window.innerWidth;
     viewportHeight = window.innerHeight;
+    updateBrushRadius();
     coverCanvas.width = Math.round(viewportWidth * pixelRatio);
     coverCanvas.height = Math.round(viewportHeight * pixelRatio);
     indicatorCanvas.width = Math.round(viewportWidth * pixelRatio);
@@ -95,20 +108,8 @@ function mapHandPointToViewport(point) {
 }
 
 function eraseStamp(x, y) {
-    const gradient = coverContext.createRadialGradient(
-        x,
-        y,
-        brushRadius * 0.25,
-        x,
-        y,
-        brushRadius
-    );
-    gradient.addColorStop(0, "rgba(0, 0, 0, 1)");
-    gradient.addColorStop(0.72, "rgba(0, 0, 0, 0.9)");
-    gradient.addColorStop(1, "rgba(0, 0, 0, 0)");
-
     coverContext.globalCompositeOperation = "destination-out";
-    coverContext.fillStyle = gradient;
+    coverContext.fillStyle = "#000";
     coverContext.beginPath();
     coverContext.arc(x, y, brushRadius, 0, Math.PI * 2);
     coverContext.fill();
@@ -153,6 +154,59 @@ function drawHandIndicator(point) {
 function clearHandIndicator() {
     indicatorContext.clearRect(0, 0, viewportWidth, viewportHeight);
 }
+
+function handlePointerErase(event) {
+    if (revealed || stopped) {
+        return;
+    }
+
+    if (event.pointerType !== "mouse" && !pointerDrawing) {
+        return;
+    }
+
+    if (event.pointerType === "mouse" && event.buttons === 0) {
+        pointerDrawing = false;
+        brushPosition = null;
+        return;
+    }
+
+    eraseAlongPath({
+        x: event.clientX,
+        y: event.clientY
+    });
+    drawHandIndicator({
+        x: event.clientX,
+        y: event.clientY
+    });
+}
+
+window.addEventListener("pointerdown", (event) => {
+    if (revealed || stopped) {
+        return;
+    }
+
+    pointerDrawing = true;
+    eraseAlongPath({
+        x: event.clientX,
+        y: event.clientY
+    });
+    drawHandIndicator({
+        x: event.clientX,
+        y: event.clientY
+    });
+});
+
+window.addEventListener("pointermove", handlePointerErase);
+window.addEventListener("pointerup", () => {
+    pointerDrawing = false;
+    brushPosition = null;
+    clearHandIndicator();
+});
+window.addEventListener("pointercancel", () => {
+    pointerDrawing = false;
+    brushPosition = null;
+    clearHandIndicator();
+});
 
 function getErasedRatio() {
     progressContext.clearRect(0, 0, progressCanvas.width, progressCanvas.height);
@@ -385,8 +439,7 @@ async function startHandTracking() {
             return;
         }
 
-        brushRadius =
-            parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.5;
+        updateBrushRadius();
         animationFrameId = requestAnimationFrame(handleFrame);
     } catch (error) {
         console.error("無法啟動最終階段手部偵測：", error);
