@@ -3,6 +3,9 @@ import { isOkGesture } from "./hand-gesture-utils.js";
 const cameraVideo = document.getElementById("final-hand-camera");
 const coverCanvas = document.getElementById("final-white-cover");
 const indicatorCanvas = document.getElementById("final-hand-indicator");
+const textMask = document.getElementById("final-text-mask");
+const textMaskBase = document.getElementById("final-text-mask-base");
+const textMaskErasure = document.getElementById("final-text-mask-erasure");
 const textLayer = document.querySelector(".next-stage");
 const finalMessage = document.getElementById("final-message");
 const finalBlackout = document.getElementById("final-blackout");
@@ -12,6 +15,9 @@ if (
     !(cameraVideo instanceof HTMLVideoElement) ||
     !(coverCanvas instanceof HTMLCanvasElement) ||
     !(indicatorCanvas instanceof HTMLCanvasElement) ||
+    !(textMask instanceof SVGMaskElement) ||
+    !(textMaskBase instanceof SVGRectElement) ||
+    !(textMaskErasure instanceof SVGPathElement) ||
     !(textLayer instanceof HTMLElement) ||
     !(finalMessage instanceof HTMLParagraphElement) ||
     !(finalBlackout instanceof HTMLDivElement) ||
@@ -44,6 +50,7 @@ let lastVideoTime = -1;
 let lastProgressCheckAt = 0;
 let okGestureStartedAt = null;
 let brushPosition = null;
+let textMaskPathData = "";
 let viewportWidth = 0;
 let viewportHeight = 0;
 let brushRadius = 0;
@@ -68,6 +75,17 @@ function resizeCover() {
     viewportWidth = window.innerWidth;
     viewportHeight = window.innerHeight;
     updateBrushRadius();
+    textMask.setAttribute("x", "0");
+    textMask.setAttribute("y", "0");
+    textMask.setAttribute("width", `${viewportWidth}`);
+    textMask.setAttribute("height", `${viewportHeight}`);
+    textMaskBase.setAttribute("x", "0");
+    textMaskBase.setAttribute("y", "0");
+    textMaskBase.setAttribute("width", `${viewportWidth}`);
+    textMaskBase.setAttribute("height", `${viewportHeight}`);
+    textMaskErasure.setAttribute("stroke-width", `${brushRadius * 2}`);
+    textMaskErasure.setAttribute("d", "");
+    textMaskPathData = "";
     coverCanvas.width = Math.round(viewportWidth * pixelRatio);
     coverCanvas.height = Math.round(viewportHeight * pixelRatio);
     indicatorCanvas.width = Math.round(viewportWidth * pixelRatio);
@@ -119,6 +137,8 @@ function eraseStamp(x, y) {
 function eraseAlongPath(point) {
     if (!brushPosition) {
         eraseStamp(point.x, point.y);
+        textMaskPathData += ` M ${point.x} ${point.y} L ${point.x} ${point.y}`;
+        textMaskErasure.setAttribute("d", textMaskPathData);
         brushPosition = point;
         return;
     }
@@ -137,6 +157,9 @@ function eraseAlongPath(point) {
             brushPosition.y + (point.y - brushPosition.y) * progress
         );
     }
+    textMaskPathData +=
+        ` M ${brushPosition.x} ${brushPosition.y} L ${point.x} ${point.y}`;
+    textMaskErasure.setAttribute("d", textMaskPathData);
     brushPosition = point;
 }
 

@@ -13,7 +13,7 @@ body {
     width: calc(100% - 32px);
     margin: 0;
     font-family: "Noto Serif TC", "Songti TC", "Songti SC", SimSun, serif;
-    font-size: 2rem;
+    font-size:3rem;
     font-weight: 600;
     letter-spacing: 0.15em;
     line-height: 1.5;
@@ -30,7 +30,7 @@ body {
     width: calc(100% - 32px);
     transform: translateX(-50%);
     font-family: "Noto Serif TC", "Songti TC", "Songti SC", SimSun, serif;
-    font-size: 1.25rem;
+    font-size: 1.75rem;
     font-weight: 600;
     letter-spacing: 0.15em;
     line-height: 1.4;

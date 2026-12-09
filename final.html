@@ -17,6 +17,25 @@
     ></video>
     <canvas id="final-white-cover" class="final-cover" aria-hidden="true"></canvas>
     <canvas id="final-hand-indicator" class="final-indicator" aria-hidden="true"></canvas>
+    <svg class="final-mask-definitions" aria-hidden="true">
+        <defs>
+            <mask
+                id="final-text-mask"
+                maskUnits="userSpaceOnUse"
+                maskContentUnits="userSpaceOnUse"
+                mask-type="luminance"
+            >
+                <rect id="final-text-mask-base" fill="#fff"></rect>
+                <path
+                    id="final-text-mask-erasure"
+                    fill="none"
+                    stroke="#000"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                ></path>
+            </mask>
+        </defs>
+    </svg>
     <main class="next-stage">
         <section
             class="adjective-field"

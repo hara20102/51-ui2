@@ -86,8 +86,8 @@ const colorCombinations = document.body.classList.contains("final-stage")
 const compactLayout = window.matchMedia("(max-width: 600px)").matches;
 const lineSizes = shuffle(
     compactLayout
-        ? [1.5, 1.6, 1.7, 1.8, 1.9, 2, 2.1, 2.2, 2.3, 2.4, 2.5]
-        : [1.5, 1.7, 1.9, 2.1, 2.3, 2.5, 2.65, 2.8, 3, 3.2, 3.4]
+        ? [1.5, 1.6, 1.7, 1.8, 1.9, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6]
+        : [1.5, 1.7, 1.9, 2.1, 2.3, 2.5, 2.65, 2.8, 3, 3.2, 3.4, 3.6, 3.8, 4, 4.2]
 );
 const lineCount = lineSizes.length;
 const phrasesPerLine = 8;

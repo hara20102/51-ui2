@@ -21,6 +21,7 @@ body.final-stage .final-camera {
     width: 100vw;
     height: 100vh;
     object-fit: cover;
+    filter: saturate(1.2) contrast(1.1)  hue-rotate(4deg);
     transform: scaleX(-1);
     background: #000;
     pointer-events: none;
@@ -46,6 +47,13 @@ body.final-stage .final-indicator {
     pointer-events: none;
 }
 
+.final-mask-definitions {
+    position: fixed;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
 .next-stage {
     box-sizing: border-box;
     height: 100%;
@@ -56,6 +64,8 @@ body.final-stage .next-stage {
     position: fixed;
     inset: 0;
     z-index: 3;
+    mask: url("#final-text-mask");
+    -webkit-mask: url("#final-text-mask");
 }
 
 body.final-stage .final-message {
@@ -102,12 +112,12 @@ body.final-stage .final-blackout.is-visible {
 body.final-stage .final-replay-hint {
     position: fixed;
     left: 50%;
-    bottom: 6%;
+    bottom: 8%;
     z-index: 5;
     width: calc(100% - 32px);
     margin: 0;
     color: #fff;
-    font-size: clamp(1rem, 2vw, 1.25rem);
+    font-size: clamp(1.25rem, 2.5vw, 2rem);
     font-weight: 600;
     letter-spacing: 0.1em;
     text-align: center;
@@ -164,7 +174,7 @@ body.final-stage .final-replay-hint[hidden] {
     align-items: center;
     justify-content: center;
     color: #fff;
-    font-size: clamp(1rem, calc(2.4vw - 0.25em), 1.5rem);
+    font-size: clamp(1.5rem, calc(2.4vw - 0.25em + 0.5rem), 2rem);
     font-weight: 900;
     white-space: nowrap;
     visibility: hidden;
