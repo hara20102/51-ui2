@@ -74,15 +74,16 @@ function resizeCover() {
     const pixelRatio = window.devicePixelRatio || 1;
     viewportWidth = window.innerWidth;
     viewportHeight = window.innerHeight;
+    const textLayerBounds = textLayer.getBoundingClientRect();
     updateBrushRadius();
     textMask.setAttribute("x", "0");
     textMask.setAttribute("y", "0");
-    textMask.setAttribute("width", `${viewportWidth}`);
-    textMask.setAttribute("height", `${viewportHeight}`);
+    textMask.setAttribute("width", `${textLayerBounds.width}`);
+    textMask.setAttribute("height", `${textLayerBounds.height}`);
     textMaskBase.setAttribute("x", "0");
     textMaskBase.setAttribute("y", "0");
-    textMaskBase.setAttribute("width", `${viewportWidth}`);
-    textMaskBase.setAttribute("height", `${viewportHeight}`);
+    textMaskBase.setAttribute("width", `${textLayerBounds.width}`);
+    textMaskBase.setAttribute("height", `${textLayerBounds.height}`);
     textMaskErasure.setAttribute("stroke-width", `${brushRadius * 2}`);
     textMaskErasure.setAttribute("d", "");
     textMaskPathData = "";
@@ -134,10 +135,20 @@ function eraseStamp(x, y) {
     coverContext.globalCompositeOperation = "source-over";
 }
 
+function getTextMaskPoint(point) {
+    const bounds = textLayer.getBoundingClientRect();
+    return {
+        x: point.x - bounds.left,
+        y: point.y - bounds.top
+    };
+}
+
 function eraseAlongPath(point) {
+    const textMaskPoint = getTextMaskPoint(point);
     if (!brushPosition) {
         eraseStamp(point.x, point.y);
-        textMaskPathData += ` M ${point.x} ${point.y} L ${point.x} ${point.y}`;
+        textMaskPathData +=
+            ` M ${textMaskPoint.x} ${textMaskPoint.y} L ${textMaskPoint.x} ${textMaskPoint.y}`;
         textMaskErasure.setAttribute("d", textMaskPathData);
         brushPosition = point;
         return;
@@ -157,8 +168,9 @@ function eraseAlongPath(point) {
             brushPosition.y + (point.y - brushPosition.y) * progress
         );
     }
+    const previousMaskPoint = getTextMaskPoint(brushPosition);
     textMaskPathData +=
-        ` M ${brushPosition.x} ${brushPosition.y} L ${point.x} ${point.y}`;
+        ` M ${previousMaskPoint.x} ${previousMaskPoint.y} L ${textMaskPoint.x} ${textMaskPoint.y}`;
     textMaskErasure.setAttribute("d", textMaskPathData);
     brushPosition = point;
 }

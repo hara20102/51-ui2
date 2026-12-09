@@ -13,7 +13,7 @@ body {
     width: calc(100% - 32px);
     margin: 0;
     font-family: "Noto Serif TC", "Songti TC", "Songti SC", SimSun, serif;
-    font-size:3rem;
+    font-size: 3rem;
     font-weight: 600;
     letter-spacing: 0.15em;
     line-height: 1.5;
@@ -135,6 +135,20 @@ body {
 
     .img-bg-05 {
         width: 98.8%;
+    }
+
+    .upward-hint p:first-child,
+    .main-page > p:nth-of-type(2) {
+        font-size: 2rem;
+    }
+
+    .main-copy {
+        font-size: 1.25rem;
+    }
+
+    .upward-hint,
+    .main-page > p:nth-of-type(3) {
+        font-size: 0.75rem;
     }
 }
 

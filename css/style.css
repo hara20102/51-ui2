@@ -67,6 +67,16 @@ img {
     }
 }
 
+@media (max-width: 600px) {
+    .continue-prompt {
+        font-size: 1.25rem;
+    }
+
+    .gesture-status {
+        font-size: 1rem;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .continue-prompt {
         animation: none;

@@ -1,3 +1,7 @@
+:root {
+    --mobile-font-size-reduction: 0rem;
+}
+
 html,
 body {
     width: 100%;
@@ -65,7 +69,15 @@ body.final-stage .next-stage {
     inset: 0;
     z-index: 3;
     mask: url("#final-text-mask");
+    mask-mode: luminance;
+    mask-position: 0 0;
+    mask-repeat: no-repeat;
+    mask-size: 100% 100%;
     -webkit-mask: url("#final-text-mask");
+    -webkit-mask-source-type: luminance;
+    -webkit-mask-position: 0 0;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-size: 100% 100%;
 }
 
 body.final-stage .final-message {
@@ -79,7 +91,7 @@ body.final-stage .final-message {
     margin: 0;
     padding: 2rem;
     color: #fff;
-    font-size: clamp(1.5rem, 3vw, 3rem);
+    font-size: calc(clamp(1.5rem, 3vw, 3rem) - var(--mobile-font-size-reduction));
     font-weight: 700;
     line-height: 1.4;
     text-align: center;
@@ -117,7 +129,7 @@ body.final-stage .final-replay-hint {
     width: calc(100% - 32px);
     margin: 0;
     color: #fff;
-    font-size: clamp(1.25rem, 2.5vw, 2rem);
+    font-size: calc(clamp(1.25rem, 2.5vw, 2rem) - var(--mobile-font-size-reduction));
     font-weight: 600;
     letter-spacing: 0.1em;
     text-align: center;
@@ -174,7 +186,10 @@ body.final-stage .final-replay-hint[hidden] {
     align-items: center;
     justify-content: center;
     color: #fff;
-    font-size: clamp(1.5rem, calc(2.4vw - 0.25em + 0.5rem), 2rem);
+    font-size: calc(
+        clamp(1.5rem, calc(2.4vw - 0.25em + 0.5rem), 2rem) -
+        var(--mobile-font-size-reduction)
+    );
     font-weight: 900;
     white-space: nowrap;
     visibility: hidden;
@@ -246,6 +261,24 @@ body.final-stage .final-replay-hint[hidden] {
 
     50% {
         opacity: 0.4;
+    }
+}
+
+@media (max-width: 600px) and (pointer: coarse) {
+    :root {
+        --mobile-font-size-reduction: 0.5rem;
+    }
+
+    body.final-stage .final-message {
+        font-size: calc(
+            clamp(1.5rem, 3vw, 3rem) -
+            var(--mobile-font-size-reduction) +
+            0.25rem
+        );
+    }
+
+    .marquee-row {
+        font-size: calc(var(--line-size) + 0.25rem);
     }
 }
 
