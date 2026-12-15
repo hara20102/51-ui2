@@ -25,7 +25,7 @@ img {
     width: calc(100% - 32px);
     margin: 0;
     font-family: "Noto Serif TC", "Songti TC", "Songti SC", SimSun, serif;
-    font-size: 2.25rem;
+    font-size: 1.25rem;
     font-weight: 600;
     letter-spacing: 0.15em;
     line-height: 1.4;
@@ -41,7 +41,7 @@ img {
     width: calc(100% - 32px);
     margin: 0;
     font-family: "Noto Serif TC", "Songti TC", "Songti SC", SimSun, serif;
-    font-size: 1.75rem;
+    font-size: 1rem;
     font-weight: 400;
     text-align: center;
 }
@@ -64,16 +64,6 @@ img {
 
     50% {
         opacity: 0.4;
-    }
-}
-
-@media (max-width: 600px) {
-    .continue-prompt {
-        font-size: 1.25rem;
-    }
-
-    .gesture-status {
-        font-size: 1rem;
     }
 }
 

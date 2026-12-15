@@ -86,13 +86,39 @@ const colorCombinations = document.body.classList.contains("final-stage")
 const compactLayout = window.matchMedia("(max-width: 600px)").matches;
 const lineSizes = shuffle(
     compactLayout
-        ? [1.5, 1.6, 1.7, 1.8, 1.9, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6]
-        : [1.5, 1.7, 1.9, 2.1, 2.3, 2.5, 2.65, 2.8, 3, 3.2, 3.4, 3.6, 3.8, 4, 4.2]
+        ? [1.5, 1.6, 1.7, 1.8, 1.9, 2, 2.1, 2.2, 2.3, 2.4, 2.5]
+        : [1.5, 1.7, 1.9, 2.1, 2.3, 2.5, 2.65, 2.8, 3, 3.2, 3.4]
 );
 const lineCount = lineSizes.length;
 const phrasesPerLine = 8;
 const phrasesPerType = phrasesPerLine / 4;
 const usedPhrases = new Set();
+
+// 根據實際可視高度與畫面方向限制文字尺寸，避免橫向或低螢幕裝置中的文字超出單列。
+function updateResponsiveLineSizes() {
+    const gestureHintElement = adjectiveField.querySelector(".gesture-hint");
+    const hintHeight = gestureHintElement
+        ? gestureHintElement.getBoundingClientRect().height
+        : 0;
+    const viewportHeight = window.visualViewport
+        ? window.visualViewport.height
+        : window.innerHeight;
+    const availableHeight = Math.max(1, viewportHeight - hintHeight);
+    const heightLimitedSize = availableHeight / (lineCount * 1.05);
+    const rootFontSize = parseFloat(
+        getComputedStyle(document.documentElement).fontSize
+    ) || 16;
+
+    adjectiveField.querySelectorAll(".marquee-row").forEach((row, index) => {
+        const preferredSize = lineSizes[index] * rootFontSize;
+        const minimumSize = rootFontSize * 0.75;
+        const lineSize = Math.min(
+            Math.max(minimumSize, preferredSize),
+            heightLimitedSize
+        );
+        row.style.setProperty("--line-size", `${lineSize.toFixed(2)}px`);
+    });
+}
 
 function choose(items) {
     return items[Math.floor(Math.random() * items.length)];
@@ -177,7 +203,6 @@ for (let index = 0; index < lineCount; index += 1) {
     row.setAttribute("role", "listitem");
     row.setAttribute("aria-label", phrases.join("；"));
     row.style.setProperty("--line-color", lineColors[index]);
-    row.style.setProperty("--line-size", `${lineSizes[index]}rem`);
     row.style.setProperty("--line-weight", index % 3 === 0 ? "900" : "700");
 
     const track = document.createElement("div");
@@ -199,10 +224,33 @@ for (let index = 0; index < lineCount; index += 1) {
     });
 }
 
-adjectiveField.replaceChildren(rowFragment);
+adjectiveField.textContent = "";
+adjectiveField.appendChild(rowFragment);
+updateResponsiveLineSizes();
+requestAnimationFrame(updateResponsiveLineSizes);
+
 if (hasHandCamera) {
     window.setTimeout(() => {
         gestureHint.textContent = "--- 比出OK手勢不動以繼續 ---";
         gestureHint.classList.add("is-visible");
     }, 5000);
 }
+
+let resizeTimer = 0;
+window.addEventListener("resize", () => {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => {
+        updateResponsiveLineSizes();
+        adjectiveField.querySelectorAll(".marquee-row").forEach((row) => {
+            const track = row.querySelector(".marquee-track");
+            const segment = track ? track.firstElementChild : null;
+            if (!(segment instanceof HTMLElement)) {
+                return;
+            }
+            const segmentWidth = segment.getBoundingClientRect().width;
+            const speed = 65 + Math.random() * 25;
+            const duration = Math.max(14, segmentWidth / speed);
+            row.style.setProperty("--line-duration", `${duration.toFixed(1)}s`);
+        });
+    }, 100);
+});
