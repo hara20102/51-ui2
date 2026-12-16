@@ -53,7 +53,7 @@ body.final-stage .final-indicator {
     bottom: 0;
     left: 0;
     inset: 0;
-    z-index: 2;
+    z-index: 4;
     display: block;
     width: 100vw;
     height: 100vh;
@@ -208,10 +208,6 @@ body.final-stage .final-replay-hint[hidden] {
     animation: blink 2s ease-in-out infinite;
 }
 
-.marquee-row:hover .marquee-track {
-    animation-play-state: paused;
-}
-
 .marquee-segment {
     display: flex;
     flex: 0 0 auto;
@@ -241,6 +237,12 @@ body.final-stage .final-replay-hint[hidden] {
     height: 1px;
     opacity: 0;
     pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .marquee-row:hover .marquee-track {
+        animation-play-state: paused;
+    }
 }
 
 @keyframes marquee-left {

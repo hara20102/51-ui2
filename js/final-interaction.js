@@ -51,6 +51,59 @@ let revealed = false;
 let replayGestureActive = false;
 let stopped = false;
 let pointerDrawing = false;
+const svgNamespace = "http://www.w3.org/2000/svg";
+const textErasureSvg = document.createElementNS(svgNamespace, "svg");
+const textErasureDefs = document.createElementNS(svgNamespace, "defs");
+const textErasureMask = document.createElementNS(svgNamespace, "mask");
+const textErasureKeep = document.createElementNS(svgNamespace, "rect");
+let textErasureCircles = null;
+
+textErasureSvg.setAttribute("aria-hidden", "true");
+textErasureSvg.setAttribute("width", "0");
+textErasureSvg.setAttribute("height", "0");
+textErasureSvg.style.position = "absolute";
+textErasureSvg.style.overflow = "hidden";
+textErasureMask.id = "final-text-erasure-mask";
+textErasureMask.setAttribute("maskUnits", "userSpaceOnUse");
+textErasureMask.setAttribute("maskContentUnits", "userSpaceOnUse");
+textErasureMask.setAttribute("mask-type", "luminance");
+textErasureKeep.setAttribute("fill", "white");
+textErasureMask.append(textErasureKeep);
+textErasureDefs.append(textErasureMask);
+textErasureSvg.append(textErasureDefs);
+document.body.append(textErasureSvg);
+textLayer.style.mask = "url(#final-text-erasure-mask)";
+textLayer.style.webkitMask = "url(#final-text-erasure-mask)";
+
+function resetTextErasureMask() {
+    textErasureMask.setAttribute("x", "0");
+    textErasureMask.setAttribute("y", "0");
+    textErasureMask.setAttribute("width", String(viewportWidth));
+    textErasureMask.setAttribute("height", String(viewportHeight));
+    textErasureKeep.setAttribute("x", "0");
+    textErasureKeep.setAttribute("y", "0");
+    textErasureKeep.setAttribute("width", String(viewportWidth));
+    textErasureKeep.setAttribute("height", String(viewportHeight));
+
+    if (textErasureCircles) {
+        textErasureCircles.remove();
+    }
+    textErasureCircles = document.createElementNS(svgNamespace, "g");
+    textErasureCircles.setAttribute("fill", "black");
+    textErasureMask.append(textErasureCircles);
+}
+
+function eraseTextStamp(x, y) {
+    if (!textErasureCircles) {
+        resetTextErasureMask();
+    }
+    const circle = document.createElementNS(svgNamespace, "circle");
+    circle.setAttribute("cx", String(x));
+    circle.setAttribute("cy", String(y));
+    circle.setAttribute("r", String(brushRadius));
+    circle.setAttribute("fill", "black");
+    textErasureCircles.append(circle);
+}
 
 function updateBrushRadius() {
     const rootFontSize = parseFloat(
@@ -89,6 +142,9 @@ function resizeCover() {
         1,
         Math.round(progressSampleWidth * viewportHeight / viewportWidth)
     );
+    resetTextErasureMask();
+    textLayer.style.mask = "url(#final-text-erasure-mask)";
+    textLayer.style.webkitMask = "url(#final-text-erasure-mask)";
     brushPosition = null;
     lastProgressCheckAt = 0;
 }
@@ -114,6 +170,7 @@ function eraseStamp(x, y) {
     coverContext.arc(x, y, brushRadius, 0, Math.PI * 2);
     coverContext.fill();
     coverContext.globalCompositeOperation = "source-over";
+    eraseTextStamp(x, y);
 }
 
 function eraseAlongPath(point) {

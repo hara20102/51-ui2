@@ -100,10 +100,8 @@ function updateResponsiveLineSizes() {
     const hintHeight = gestureHintElement
         ? gestureHintElement.getBoundingClientRect().height
         : 0;
-    const viewportHeight = window.visualViewport
-        ? window.visualViewport.height
-        : window.innerHeight;
-    const availableHeight = Math.max(1, viewportHeight - hintHeight);
+    const fieldHeight = adjectiveField.getBoundingClientRect().height;
+    const availableHeight = Math.max(1, fieldHeight - hintHeight);
     const heightLimitedSize = availableHeight / (lineCount * 1.05);
     const rootFontSize = parseFloat(
         getComputedStyle(document.documentElement).fontSize
@@ -237,7 +235,7 @@ if (hasHandCamera) {
 }
 
 let resizeTimer = 0;
-window.addEventListener("resize", () => {
+function updateResponsiveLayout() {
     window.clearTimeout(resizeTimer);
     resizeTimer = window.setTimeout(() => {
         updateResponsiveLineSizes();
@@ -253,4 +251,9 @@ window.addEventListener("resize", () => {
             row.style.setProperty("--line-duration", `${duration.toFixed(1)}s`);
         });
     }, 100);
-});
+}
+
+window.addEventListener("resize", updateResponsiveLayout);
+if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", updateResponsiveLayout);
+}
