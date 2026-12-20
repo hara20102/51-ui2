@@ -87,7 +87,6 @@ function startDetectionLoop() {
                             gestureStartedAt = performance.now();
                         }
 
-                        // 手勢中斷時會重設計時，避免累計不連續的辨識時間。
                         const elapsed = performance.now() - gestureStartedAt;
                         if (elapsed >= holdDurationMs) {
                             const completedAction = gestureAction;

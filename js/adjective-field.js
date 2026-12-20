@@ -94,7 +94,6 @@ const phrasesPerLine = 8;
 const phrasesPerType = phrasesPerLine / 4;
 const usedPhrases = new Set();
 
-// 根據實際可視高度與畫面方向限制文字尺寸，避免橫向或低螢幕裝置中的文字超出單列。
 function updateResponsiveLineSizes() {
     const gestureHintElement = adjectiveField.querySelector(".gesture-hint");
     const hintHeight = gestureHintElement
