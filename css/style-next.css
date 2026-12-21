@@ -292,6 +292,21 @@ body.final-stage .final-replay-hint[hidden] {
     }
 }
 
+@media (max-width: 600px) {
+    body.final-stage .final-message {
+        font-size: calc(clamp(1.5rem, 3vw, 3rem) - 0.25rem);
+    }
+
+    body.final-stage .final-replay-hint {
+        font-size: calc(clamp(1rem, 2vw, 1.25rem) - 0.25rem);
+    }
+
+    .gesture-hint {
+        font-size: calc(clamp(1rem, calc(2.4vw - 0.25em), 1.5rem) - 0.25rem);
+    }
+
+}
+
 @media (prefers-reduced-motion: reduce) {
     .adjective-field {
         transition: none;

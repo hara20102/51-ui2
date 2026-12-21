@@ -46,6 +46,20 @@ img {
     text-align: center;
 }
 
+@media (max-width: 600px) {
+    #intro-view > img {
+        height: 45vh;
+    }
+
+    .continue-prompt {
+        font-size: 1rem;
+    }
+
+    .gesture-status {
+        font-size: 0.75rem;
+    }
+}
+
 #gesture-camera {
     position: fixed;
     top: 0;
