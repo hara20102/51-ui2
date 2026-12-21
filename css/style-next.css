@@ -298,11 +298,11 @@ body.final-stage .final-replay-hint[hidden] {
     }
 
     body.final-stage .final-replay-hint {
-        font-size: calc(clamp(1rem, 2vw, 1.25rem) - 0.25rem);
+        font-size: clamp(1rem, 2vw, 1.25rem);
     }
 
     .gesture-hint {
-        font-size: calc(clamp(1rem, calc(2.4vw - 0.25em), 1.5rem) - 0.25rem);
+        font-size: clamp(1rem, calc(2.4vw - 0.25em), 1.5rem);
     }
 
 }
